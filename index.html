@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Egide Notes</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .input-box {
+      display: flex;
+      gap: 8px;
+    }
+
+    input {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: black;
+      color: white;
+    }
+
+    .note {
+      background: white;
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>📝 Egide Notes</h1>
+
+  <div class="input-box">
+    <input id="noteInput" placeholder="Andika note...">
+    <button onclick="addNote()">Ongeraho</button>
+  </div>
+
+  <div id="notes"></div>
+
+  <script>
+    function addNote() {
+      const input = document.getElementById("noteInput");
+      const text = input.value.trim();
+
+      if (text === "") {
+        return;
+      }
+
+      const note = document.createElement("div");
+      note.className = "note";
+
+      note.innerHTML = `
+        <span>${text}</span>
+        <button onclick="this.parentElement.remove()">Siba</button>
+      `;
+
+      document.getElementById("notes").appendChild(note);
+
+      input.value = "";
+    }
+  </script>
+
+</body>
+  </html>
